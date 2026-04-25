@@ -1,0 +1,61 @@
+def classify_tip(text):
+    text = text.lower()
+    if any(word in text for word in ["flood", "river", "water", "rain", "underwater"]):
+        return "Flood"
+    elif any(word in text for word in ["earthquake", "shaking", "tremor", "quake", "seismic"]):
+        return "Earthquake"
+    elif any(word in text for word in ["fire", "smoke", "burn", "flame", "blaze"]):
+        return "Fire"
+    elif any(word in text for word in ["storm", "lightning", "thunder", "hurricane", "cyclone", "wind"]):
+        return "Storm"
+    else:
+        return "Unknown"
+
+# Dictionary of disaster tips
+disaster_tips = {
+    "Flood": [
+        "Move to higher ground immediately.",
+        "Avoid walking or driving through floodwaters.",
+        "Keep emergency supplies and clean water ready."
+    ],
+    "Earthquake": [
+        "Drop, cover, and hold on during shaking.",
+        "Stay away from windows and heavy furniture.",
+        "Prepare an emergency kit with food and first aid."
+    ],
+    "Fire": [
+        "Evacuate the area quickly and stay low to avoid smoke.",
+        "Keep fire extinguishers handy and check alarms regularly.",
+        "Never re-enter a burning building."
+    ],
+    "Storm": [
+        "Secure outdoor items and stay indoors.",
+        "Avoid using electrical appliances during lightning.",
+        "Listen to weather updates and follow safety alerts."
+    ],
+    "Unknown": [
+        "Stay calm and seek verified information.",
+        "Contact local authorities for guidance.",
+        "Keep emergency essentials ready."
+    ]
+}
+
+# Main program loop
+print("Disaster Tip Classifier")
+print("Type a message about a disaster. Type 'exit' to quit.\n")
+
+while True:
+    user_input = input("Enter a tip: ")
+    if user_input.lower() == "exit":
+        print("Goodbye!")
+        break
+    result = classify_tip(user_input)
+    print("Detected Disaster Type:", result)
+    print()
+    if result in disaster_tips:
+        print("Prevention and Survival Tips:")
+        for tip in disaster_tips[result]:
+            print("-", tip)
+    else:
+        print("No tips available for this disaster type.")
+    print()
